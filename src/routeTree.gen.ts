@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LayoutRouteImport } from './routes/_Layout'
 import { Route as LayoutIndexRouteImport } from './routes/_Layout/index'
+import { Route as LayoutUserRouteImport } from './routes/_Layout/user'
+import { Route as LayoutBatchRouteImport } from './routes/_Layout/batch'
 import { Route as LayoutAboutRouteImport } from './routes/_Layout/about'
 import { Route as LayoutDocumentIndexRouteImport } from './routes/_Layout/document/index'
 import { Route as LayoutDocumentDocumentIdRouteImport } from './routes/_Layout/document/$documentId'
@@ -28,6 +30,16 @@ const LayoutRoute = LayoutRouteImport.update({
 const LayoutIndexRoute = LayoutIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutUserRoute = LayoutUserRouteImport.update({
+  id: '/user',
+  path: '/user',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutBatchRoute = LayoutBatchRouteImport.update({
+  id: '/batch',
+  path: '/batch',
   getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutAboutRoute = LayoutAboutRouteImport.update({
@@ -50,6 +62,8 @@ const LayoutDocumentDocumentIdRoute =
 export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/about': typeof LayoutAboutRoute
+  '/batch': typeof LayoutBatchRoute
+  '/user': typeof LayoutUserRoute
   '/': typeof LayoutIndexRoute
   '/document/$documentId': typeof LayoutDocumentDocumentIdRoute
   '/document': typeof LayoutDocumentIndexRoute
@@ -57,6 +71,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/about': typeof LayoutAboutRoute
+  '/batch': typeof LayoutBatchRoute
+  '/user': typeof LayoutUserRoute
   '/': typeof LayoutIndexRoute
   '/document/$documentId': typeof LayoutDocumentDocumentIdRoute
   '/document': typeof LayoutDocumentIndexRoute
@@ -66,20 +82,38 @@ export interface FileRoutesById {
   '/_Layout': typeof LayoutRouteWithChildren
   '/login': typeof LoginRoute
   '/_Layout/about': typeof LayoutAboutRoute
+  '/_Layout/batch': typeof LayoutBatchRoute
+  '/_Layout/user': typeof LayoutUserRoute
   '/_Layout/': typeof LayoutIndexRoute
   '/_Layout/document/$documentId': typeof LayoutDocumentDocumentIdRoute
   '/_Layout/document/': typeof LayoutDocumentIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/login' | '/about' | '/' | '/document/$documentId' | '/document'
+  fullPaths:
+    | '/login'
+    | '/about'
+    | '/batch'
+    | '/user'
+    | '/'
+    | '/document/$documentId'
+    | '/document'
   fileRoutesByTo: FileRoutesByTo
-  to: '/login' | '/about' | '/' | '/document/$documentId' | '/document'
+  to:
+    | '/login'
+    | '/about'
+    | '/batch'
+    | '/user'
+    | '/'
+    | '/document/$documentId'
+    | '/document'
   id:
     | '__root__'
     | '/_Layout'
     | '/login'
     | '/_Layout/about'
+    | '/_Layout/batch'
+    | '/_Layout/user'
     | '/_Layout/'
     | '/_Layout/document/$documentId'
     | '/_Layout/document/'
@@ -113,6 +147,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutIndexRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_Layout/user': {
+      id: '/_Layout/user'
+      path: '/user'
+      fullPath: '/user'
+      preLoaderRoute: typeof LayoutUserRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_Layout/batch': {
+      id: '/_Layout/batch'
+      path: '/batch'
+      fullPath: '/batch'
+      preLoaderRoute: typeof LayoutBatchRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_Layout/about': {
       id: '/_Layout/about'
       path: '/about'
@@ -139,6 +187,8 @@ declare module '@tanstack/react-router' {
 
 interface LayoutRouteChildren {
   LayoutAboutRoute: typeof LayoutAboutRoute
+  LayoutBatchRoute: typeof LayoutBatchRoute
+  LayoutUserRoute: typeof LayoutUserRoute
   LayoutIndexRoute: typeof LayoutIndexRoute
   LayoutDocumentDocumentIdRoute: typeof LayoutDocumentDocumentIdRoute
   LayoutDocumentIndexRoute: typeof LayoutDocumentIndexRoute
@@ -146,6 +196,8 @@ interface LayoutRouteChildren {
 
 const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutAboutRoute: LayoutAboutRoute,
+  LayoutBatchRoute: LayoutBatchRoute,
+  LayoutUserRoute: LayoutUserRoute,
   LayoutIndexRoute: LayoutIndexRoute,
   LayoutDocumentDocumentIdRoute: LayoutDocumentDocumentIdRoute,
   LayoutDocumentIndexRoute: LayoutDocumentIndexRoute,

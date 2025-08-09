@@ -6,10 +6,18 @@ import React, {
   type ReactNode,
 } from "react";
 import { sleep } from "./utils";
+import { data, dataUser } from "./lib/helper";
+import type { Payment } from "./lib/types";
+import type z from "zod";
+import type { formSchema } from "./components/modal/CreateUser";
 
 interface AuthContextType {
   isAuthenticated: boolean;
-  login: (username: string, token: string, refreshToken: string) => Promise<void>;
+  login: (
+    username: string,
+    token: string,
+    refreshToken: string
+  ) => Promise<void>;
   logout: () => Promise<void>;
   refresh: () => Promise<string | null>;
   user: string | null;
@@ -23,6 +31,14 @@ interface AuthContextType {
   setShowPreview: React.Dispatch<React.SetStateAction<boolean>>;
   isApprovedOpen: boolean;
   setIsApprovedOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  isCreateBatchOpen: boolean;
+  setIsCreateBatchOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  batches: Batch[];
+  setBatches: React.Dispatch<React.SetStateAction<Batch[]>>;
+  isCreateUserOpen: boolean;
+  setIsCreateUserOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  users: User[];
+  setUsers: React.Dispatch<React.SetStateAction<User[]>>;
 }
 
 export const AuthContext = createContext<AuthContextType | null>(null);
@@ -56,15 +72,25 @@ type Department = {
   name: string;
   shortCode: string;
 };
+type Batch = {
+  id: string;
+  department: string;
+  path: string;
+};
+export type User = z.infer<typeof formSchema>;
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<string | null>(getStoredUser());
   const [isCreatedDepartmentOpen, setIsCreatedDepartmentOpen] =
     useState<boolean>(false);
   const [departmentList, setDepartmentList] = useState<Department[]>([]);
+  const [batches, setBatches] = useState<Payment[]>(data);
+  const [users, setUsers] = useState<User[]>(dataUser);
   const [files, setFiles] = useState<File[]>([]);
   const [showPreview, setShowPreview] = useState(false);
   const [isApprovedOpen, setIsApprovedOpen] = useState(false);
+  const [isCreateBatchOpen, setIsCreateBatchOpen] = useState(false);
+  const [isCreateUserOpen, setIsCreateUserOpen] = useState(false);
   const isAuthenticated = !!user;
 
   const logout = useCallback(async () => {
@@ -125,6 +151,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setFiles,
         isApprovedOpen,
         setIsApprovedOpen,
+        isCreateBatchOpen,
+        setIsCreateBatchOpen,
+        batches,
+        setBatches: setBatches as React.Dispatch<React.SetStateAction<Batch[]>>,
+        isCreateUserOpen,
+        setIsCreateUserOpen,
+        users,
+        setUsers,
       }}
     >
       {children}

@@ -45,7 +45,7 @@ function RouteComponent() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
-      const res = await mutateAsync(values); // { username, token, refreshToken }
+      const res = await mutateAsync(values);
       await login(res.username, res.token, res.refreshToken);
       navigate({ to: "/" });
     } catch (error) {

@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { Home, LogOut, ChevronRight, ChevronLeft } from "lucide-react";
+import {
+  Home,
+  File,
+  FolderPlus,
+  User,
+  LogOut,
+  ChevronRight,
+  ChevronLeft,
+} from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 export const Sidebar = () => {
@@ -9,7 +17,9 @@ export const Sidebar = () => {
 
   const menuItems = [
     { icon: <Home size={20} />, label: "Dashboard", to: "/" },
-    { icon: <Home size={20} />, label: "Documents", to: "/document" },
+    { icon: <File size={20} />, label: "Documents", to: "/document" },
+    { icon: <FolderPlus size={20} />, label: "Batch", to: "/batch" },
+    { icon: <User size={20} />, label: "User", to: "/user" },
     { icon: <LogOut size={20} />, label: "Sign Out", to: "/" },
   ];
 

@@ -1,5 +1,5 @@
 import { useAuth } from "@/auth";
-import { CreateDepartment } from "@/components/modal/createDepartment";
+import { CreateDepartment } from "@/components/modal/CreateDepartment";
 import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 

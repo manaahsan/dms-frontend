@@ -1,8 +1,8 @@
 import { Footer } from "@/components/shared/Footer";
 import { Header } from "@/components/shared/Header";
-import { Sidebar } from "@/components/shared/sidebar";
+import { Sidebar } from "@/components/shared/Sidebar";
 import { createFileRoute, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "@/auth";
 
 export const Route = createFileRoute("/_Layout")({
@@ -10,27 +10,27 @@ export const Route = createFileRoute("/_Layout")({
 });
 
 function RouteComponent() {
-  const { isAuthenticated, refresh } = useAuth();
+  // const { isAuthenticated, refresh } = useAuth();
   const [checkingAuth, setCheckingAuth] = useState(true);
   const navigate = useNavigate();
   const { location } = useRouterState();
 
   const isPublicRoute = location.pathname === "/login" || location.pathname === "/register";
 
-  useEffect(() => {
-    (async () => {
-      if (!isPublicRoute) {
-        const token = await refresh();
-        if (!token) {
-          navigate({ to: "/login" });
-        }
-      }
-      setCheckingAuth(false); // mark that auth check is done
-    })();
-  }, [location.pathname]);
+  // useEffect(() => {
+  //   (async () => {
+  //     if (!isPublicRoute) {
+  //       const token = await refresh();
+  //       if (!token) {
+  //         navigate({ to: "/login" });
+  //       }
+  //     }
+  //     setCheckingAuth(false); // mark that auth check is done
+  //   })();
+  // }, [location.pathname]);
 
   // 🚫 Don't render layout until auth check is complete
-  if (checkingAuth) return null;
+  // if (checkingAuth) return null;
 
   return (
     <div className="flex h-screen">
