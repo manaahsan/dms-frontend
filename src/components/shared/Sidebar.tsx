@@ -1,0 +1,52 @@
+import { useState } from "react";
+import { Home, LogOut, ChevronRight, ChevronLeft } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+
+export const Sidebar = () => {
+  const [isOpen, setIsOpen] = useState(true);
+
+  const toggleSidebar = () => setIsOpen(!isOpen);
+
+  const menuItems = [
+    { icon: <Home size={20} />, label: "Dashboard", to: "/" },
+    { icon: <Home size={20} />, label: "Documents", to: "/document" },
+    { icon: <LogOut size={20} />, label: "Sign Out", to: "/" },
+  ];
+
+  return (
+    <aside
+      className={`bg-[#172067] text-white h-screen p-2 transition-all duration-300  relative rounded-r-xl ${isOpen ? "w-56" : "w-14"}`}
+    >
+      {/* Brand + Toggle */}
+      <div className="flex justify-between items-center mb-6">
+        <h1 className={`text-lg font-bold  ${!isOpen && "hidden"}`}>DMS</h1>
+        <button
+          onClick={toggleSidebar}
+          className="text-white absolute right-[-10px] top-1.5 bg-white rounded-full p-1 border border-[#172067]"
+        >
+          {!isOpen ? (
+            <ChevronRight size={20} color="black" />
+          ) : (
+            <ChevronLeft size={20} color="black" />
+          )}
+        </button>
+      </div>
+
+      {/* Navigation */}
+      <nav>
+        <div className="space-y-4">
+          {menuItems.map((item, index) => (
+            <Link
+              to={item.to}
+              key={index}
+              className="flex items-center gap-3 hover:bg-indigo-800 p-2 rounded cursor-pointer"
+            >
+              {item.icon}
+              {isOpen && <span className="text-sm">{item.label}</span>}
+            </Link>
+          ))}
+        </div>
+      </nav>
+    </aside>
+  );
+};
