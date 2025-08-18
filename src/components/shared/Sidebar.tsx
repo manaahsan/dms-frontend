@@ -8,31 +8,45 @@ import {
   ChevronRight,
   ChevronLeft,
 } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useAuth } from "@/auth";
 
 export const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(true);
+  const { logout } = useAuth();
+  const navigate = useNavigate();
 
-  const toggleSidebar = () => setIsOpen(!isOpen);
+  const toggleSidebar = () => setIsOpen((v) => !v);
 
   const menuItems = [
     { icon: <Home size={20} />, label: "Dashboard", to: "/" },
     { icon: <File size={20} />, label: "Documents", to: "/document" },
     { icon: <FolderPlus size={20} />, label: "Batch", to: "/batch" },
     { icon: <User size={20} />, label: "User", to: "/user" },
-    { icon: <LogOut size={20} />, label: "Sign Out", to: "/" },
   ];
+
+  const handleSignOut = async () => {
+    try {
+      await logout();
+      navigate({ to: "/login", replace: true });
+    } catch {
+      // optionally toast error
+    }
+  };
 
   return (
     <aside
-      className={`bg-[#172067] text-white h-screen p-2 transition-all duration-300  relative rounded-r-xl ${isOpen ? "w-56" : "w-14"}`}
+      className={`bg-[#172067] text-white h-screen p-2 transition-all duration-300 relative rounded-r-xl ${
+        isOpen ? "w-56" : "w-14"
+      }`}
     >
       {/* Brand + Toggle */}
       <div className="flex justify-between items-center mb-6">
-        <h1 className={`text-lg font-bold  ${!isOpen && "hidden"}`}>DMS</h1>
+        <h1 className={`text-lg font-bold ${!isOpen && "hidden"}`}>DMS</h1>
         <button
           onClick={toggleSidebar}
           className="text-white absolute right-[-10px] top-1.5 bg-white rounded-full p-1 border border-[#172067]"
+          aria-label={isOpen ? "Collapse sidebar" : "Expand sidebar"}
         >
           {!isOpen ? (
             <ChevronRight size={20} color="black" />
@@ -43,7 +57,7 @@ export const Sidebar = () => {
       </div>
 
       {/* Navigation */}
-      <nav>
+      <nav className="flex flex-col h-[calc(100%-2.5rem)] overflow-y-auto">
         <div className="space-y-4">
           {menuItems.map((item, index) => (
             <Link
@@ -55,6 +69,16 @@ export const Sidebar = () => {
               {isOpen && <span className="text-sm">{item.label}</span>}
             </Link>
           ))}
+
+          {/* Sign Out as a visible menu item */}
+          <button
+            onClick={handleSignOut}
+            className="w-full flex items-center gap-3 hover:bg-indigo-800 p-2 rounded cursor-pointer text-left"
+            data-testid="sidebar-signout"
+          >
+            <LogOut size={20} />
+            {isOpen && <span className="text-sm">Sign Out</span>}
+          </button>
         </div>
       </nav>
     </aside>

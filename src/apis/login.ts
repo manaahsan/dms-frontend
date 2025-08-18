@@ -1,22 +1,27 @@
+// src/apis/login.ts
 import { useMutation } from "@tanstack/react-query";
-import api from "../api";
+import noAuthHttp from "./http-noauth";
 
-type TLoginBody = {
+export type TLoginBody = {
   username: string;
   password: string;
 };
 
-type TLoginResponse = {
+export type TLoginResponse = {
   token: string;
   refreshToken: string;
   username: string;
   roles: string[];
 };
 
+// Plain API function (handy for calling outside React too)
+export async function loginApi(body: TLoginBody): Promise<TLoginResponse> {
+  const res = await noAuthHttp.post<TLoginResponse>("/auth/login", body);
+  return res.data;
+}
+
+// React Query hook
 export const useLogin = () =>
   useMutation<TLoginResponse, Error, TLoginBody>({
-    mutationFn: async (body: TLoginBody) => {
-      const res = await api.post("/auth/login", body);
-      return res.data; // should return token, refreshToken, username, roles
-    },
+    mutationFn: (body) => loginApi(body),
   });

@@ -1,5 +1,6 @@
+// src/routes/login.tsx
 import { Button } from "@/components/ui/button";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -14,43 +15,41 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 
-import { useLogin } from "@/apis/login";
 import { useAuth } from "@/auth";
 
+const formSchema = z.object({
+  username: z.string().min(2, { message: "Username must be at least 2 characters." }),
+  password: z.string().min(2, { message: "Password must be at least 2 characters." }),
+});
+
 export const Route = createFileRoute("/login")({
+  // If already logged in, skip login page
+  beforeLoad: () => {
+    const token = localStorage.getItem("access_token"); // ← only this key
+    if (token) {
+      throw redirect({ to: "/" });
+    }
+  },
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  const formSchema = z.object({
-    username: z.string().min(2, {
-      message: "Username must be at least 2 characters.",
-    }),
-    password: z.string().min(2, {
-      message: "Password must be at least 2 characters.",
-    }),
-  });
-
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      username: "",
-      password: ""
-    }
-  });
-
-  const { mutateAsync } = useLogin();
   const { login } = useAuth();
   const navigate = useNavigate();
 
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: { username: "", password: "" },
+  });
+
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
-      const res = await mutateAsync(values);
-      await login(res.username, res.token, res.refreshToken);
-      navigate({ to: "/" });
-    } catch (error) {
-      console.error("Login failed:", error);
-      alert("Invalid username or password.");
+      await login(values.username, values.password);
+      navigate({ to: "/", replace: true });
+    } catch (err: any) {
+      console.error("Login failed:", err);
+      form.setError("username", { message: "Invalid username or password" });
+      form.setError("password", { message: "Invalid username or password" });
     }
   }
 
@@ -61,10 +60,9 @@ function RouteComponent() {
           <h1 className="text-3xl font-bold">
             Welcome to <span className="text-blue-400">DMS</span>
           </h1>
-          <p className="text-sm text-gray-200 mt-2">
-            Secure Document Management
-          </p>
+          <p className="text-sm text-gray-200 mt-2">Secure Document Management</p>
         </div>
+
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <FormField
@@ -80,6 +78,7 @@ function RouteComponent() {
                 </FormItem>
               )}
             />
+
             <FormField
               control={form.control}
               name="password"
@@ -87,24 +86,19 @@ function RouteComponent() {
                 <FormItem>
                   <FormLabel>Password</FormLabel>
                   <FormControl>
-                    <Input
-                      placeholder="Enter your password"
-                      type="password"
-                      {...field}
-                    />
+                    <Input type="password" placeholder="Enter your password" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-            <Button
-              type="submit"
-              className="w-full py-2 rounded-lg bg-blue-500 hover:bg-blue-600"
-            >
+
+            <Button type="submit" className="w-full py-2 rounded-lg bg-blue-500 hover:bg-blue-600">
               Sign In
             </Button>
           </form>
         </Form>
+
         <p className="mt-4 text-sm text-center text-gray-300">
           Don’t have an account?{" "}
           <a href="#" className="text-blue-400 hover:underline">

@@ -33,10 +33,8 @@ function RouteComponent() {
               key={dept.id}
               className="group relative cursor-pointer rounded-xl border bg-white p-5 shadow-sm transition-all hover:shadow-md hover:border-blue-500 hover:ring-1 hover:ring-blue-300"
             >
-              <Link
-                to="/document/$documentId"
-                params={{ documentId: dept.id.toString() }}
-              >
+              <Link to="/_Layout/batches/$batchId/documents" params={{ batchId: dept.id.toString() }}>
+
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
                   <div className="bg-blue-100 text-blue-600 p-3 rounded-full">

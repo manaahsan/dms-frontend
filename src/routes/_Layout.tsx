@@ -1,37 +1,21 @@
+// src/routes/_Layout.tsx
 import { Footer } from "@/components/shared/Footer";
 import { Header } from "@/components/shared/Header";
 import { Sidebar } from "@/components/shared/Sidebar";
-import { createFileRoute, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
-import { useState } from "react";
-import { useAuth } from "@/auth";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_Layout")({
+  // Guard everything under this layout
+  beforeLoad: () => {
+    const token = localStorage.getItem("access_token"); // ← only this key
+    if (!token) {
+      throw redirect({ to: "/login" });
+    }
+  },
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  // const { isAuthenticated, refresh } = useAuth();
-  const [checkingAuth, setCheckingAuth] = useState(true);
-  const navigate = useNavigate();
-  const { location } = useRouterState();
-
-  const isPublicRoute = location.pathname === "/login" || location.pathname === "/register";
-
-  // useEffect(() => {
-  //   (async () => {
-  //     if (!isPublicRoute) {
-  //       const token = await refresh();
-  //       if (!token) {
-  //         navigate({ to: "/login" });
-  //       }
-  //     }
-  //     setCheckingAuth(false); // mark that auth check is done
-  //   })();
-  // }, [location.pathname]);
-
-  // 🚫 Don't render layout until auth check is complete
-  // if (checkingAuth) return null;
-
   return (
     <div className="flex h-screen">
       <Sidebar />

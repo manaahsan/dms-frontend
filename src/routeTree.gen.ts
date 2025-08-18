@@ -10,21 +10,36 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as DocumentRouteImport } from './routes/document'
 import { Route as LayoutRouteImport } from './routes/_Layout'
+import { Route as BatchIdRouteImport } from './routes/$batchId'
 import { Route as LayoutIndexRouteImport } from './routes/_Layout/index'
+import { Route as DocumentDeptRouteImport } from './routes/document.$dept'
 import { Route as LayoutUserRouteImport } from './routes/_Layout/user'
+import { Route as LayoutDocumentRouteImport } from './routes/_Layout/document'
 import { Route as LayoutBatchRouteImport } from './routes/_Layout/batch'
 import { Route as LayoutAboutRouteImport } from './routes/_Layout/about'
 import { Route as LayoutDocumentIndexRouteImport } from './routes/_Layout/document/index'
 import { Route as LayoutDocumentDocumentIdRouteImport } from './routes/_Layout/document/$documentId'
+import { Route as LayoutBatchesBatchIdDocumentsRouteImport } from './routes/_Layout/batches/$batchId/documents'
 
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocumentRoute = DocumentRouteImport.update({
+  id: '/document',
+  path: '/document',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LayoutRoute = LayoutRouteImport.update({
   id: '/_Layout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BatchIdRoute = BatchIdRouteImport.update({
+  id: '/$batchId',
+  path: '/$batchId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LayoutIndexRoute = LayoutIndexRouteImport.update({
@@ -32,9 +47,19 @@ const LayoutIndexRoute = LayoutIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LayoutRoute,
 } as any)
+const DocumentDeptRoute = DocumentDeptRouteImport.update({
+  id: '/$dept',
+  path: '/$dept',
+  getParentRoute: () => DocumentRoute,
+} as any)
 const LayoutUserRoute = LayoutUserRouteImport.update({
   id: '/user',
   path: '/user',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutDocumentRoute = LayoutDocumentRouteImport.update({
+  id: '/document',
+  path: '/document',
   getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutBatchRoute = LayoutBatchRouteImport.update({
@@ -48,79 +73,111 @@ const LayoutAboutRoute = LayoutAboutRouteImport.update({
   getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutDocumentIndexRoute = LayoutDocumentIndexRouteImport.update({
-  id: '/document/',
-  path: '/document/',
-  getParentRoute: () => LayoutRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => LayoutDocumentRoute,
 } as any)
 const LayoutDocumentDocumentIdRoute =
   LayoutDocumentDocumentIdRouteImport.update({
-    id: '/document/$documentId',
-    path: '/document/$documentId',
+    id: '/$documentId',
+    path: '/$documentId',
+    getParentRoute: () => LayoutDocumentRoute,
+  } as any)
+const LayoutBatchesBatchIdDocumentsRoute =
+  LayoutBatchesBatchIdDocumentsRouteImport.update({
+    id: '/batches/$batchId/documents',
+    path: '/batches/$batchId/documents',
     getParentRoute: () => LayoutRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
+  '/$batchId': typeof BatchIdRoute
+  '/document': typeof LayoutDocumentRouteWithChildren
   '/login': typeof LoginRoute
   '/about': typeof LayoutAboutRoute
   '/batch': typeof LayoutBatchRoute
   '/user': typeof LayoutUserRoute
+  '/document/$dept': typeof DocumentDeptRoute
   '/': typeof LayoutIndexRoute
   '/document/$documentId': typeof LayoutDocumentDocumentIdRoute
-  '/document': typeof LayoutDocumentIndexRoute
+  '/document/': typeof LayoutDocumentIndexRoute
+  '/batches/$batchId/documents': typeof LayoutBatchesBatchIdDocumentsRoute
 }
 export interface FileRoutesByTo {
+  '/$batchId': typeof BatchIdRoute
+  '/document': typeof LayoutDocumentIndexRoute
   '/login': typeof LoginRoute
   '/about': typeof LayoutAboutRoute
   '/batch': typeof LayoutBatchRoute
   '/user': typeof LayoutUserRoute
+  '/document/$dept': typeof DocumentDeptRoute
   '/': typeof LayoutIndexRoute
   '/document/$documentId': typeof LayoutDocumentDocumentIdRoute
-  '/document': typeof LayoutDocumentIndexRoute
+  '/batches/$batchId/documents': typeof LayoutBatchesBatchIdDocumentsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/$batchId': typeof BatchIdRoute
   '/_Layout': typeof LayoutRouteWithChildren
+  '/document': typeof DocumentRouteWithChildren
   '/login': typeof LoginRoute
   '/_Layout/about': typeof LayoutAboutRoute
   '/_Layout/batch': typeof LayoutBatchRoute
+  '/_Layout/document': typeof LayoutDocumentRouteWithChildren
   '/_Layout/user': typeof LayoutUserRoute
+  '/document/$dept': typeof DocumentDeptRoute
   '/_Layout/': typeof LayoutIndexRoute
   '/_Layout/document/$documentId': typeof LayoutDocumentDocumentIdRoute
   '/_Layout/document/': typeof LayoutDocumentIndexRoute
+  '/_Layout/batches/$batchId/documents': typeof LayoutBatchesBatchIdDocumentsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/$batchId'
+    | '/document'
     | '/login'
     | '/about'
     | '/batch'
     | '/user'
+    | '/document/$dept'
     | '/'
     | '/document/$documentId'
-    | '/document'
+    | '/document/'
+    | '/batches/$batchId/documents'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/$batchId'
+    | '/document'
     | '/login'
     | '/about'
     | '/batch'
     | '/user'
+    | '/document/$dept'
     | '/'
     | '/document/$documentId'
-    | '/document'
+    | '/batches/$batchId/documents'
   id:
     | '__root__'
+    | '/$batchId'
     | '/_Layout'
+    | '/document'
     | '/login'
     | '/_Layout/about'
     | '/_Layout/batch'
+    | '/_Layout/document'
     | '/_Layout/user'
+    | '/document/$dept'
     | '/_Layout/'
     | '/_Layout/document/$documentId'
     | '/_Layout/document/'
+    | '/_Layout/batches/$batchId/documents'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  BatchIdRoute: typeof BatchIdRoute
   LayoutRoute: typeof LayoutRouteWithChildren
+  DocumentRoute: typeof DocumentRouteWithChildren
   LoginRoute: typeof LoginRoute
 }
 
@@ -133,11 +190,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/document': {
+      id: '/document'
+      path: '/document'
+      fullPath: '/document'
+      preLoaderRoute: typeof DocumentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_Layout': {
       id: '/_Layout'
       path: ''
       fullPath: ''
       preLoaderRoute: typeof LayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$batchId': {
+      id: '/$batchId'
+      path: '/$batchId'
+      fullPath: '/$batchId'
+      preLoaderRoute: typeof BatchIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_Layout/': {
@@ -147,11 +218,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutIndexRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/document/$dept': {
+      id: '/document/$dept'
+      path: '/$dept'
+      fullPath: '/document/$dept'
+      preLoaderRoute: typeof DocumentDeptRouteImport
+      parentRoute: typeof DocumentRoute
+    }
     '/_Layout/user': {
       id: '/_Layout/user'
       path: '/user'
       fullPath: '/user'
       preLoaderRoute: typeof LayoutUserRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_Layout/document': {
+      id: '/_Layout/document'
+      path: '/document'
+      fullPath: '/document'
+      preLoaderRoute: typeof LayoutDocumentRouteImport
       parentRoute: typeof LayoutRoute
     }
     '/_Layout/batch': {
@@ -170,44 +255,79 @@ declare module '@tanstack/react-router' {
     }
     '/_Layout/document/': {
       id: '/_Layout/document/'
-      path: '/document'
-      fullPath: '/document'
+      path: '/'
+      fullPath: '/document/'
       preLoaderRoute: typeof LayoutDocumentIndexRouteImport
-      parentRoute: typeof LayoutRoute
+      parentRoute: typeof LayoutDocumentRoute
     }
     '/_Layout/document/$documentId': {
       id: '/_Layout/document/$documentId'
-      path: '/document/$documentId'
+      path: '/$documentId'
       fullPath: '/document/$documentId'
       preLoaderRoute: typeof LayoutDocumentDocumentIdRouteImport
+      parentRoute: typeof LayoutDocumentRoute
+    }
+    '/_Layout/batches/$batchId/documents': {
+      id: '/_Layout/batches/$batchId/documents'
+      path: '/batches/$batchId/documents'
+      fullPath: '/batches/$batchId/documents'
+      preLoaderRoute: typeof LayoutBatchesBatchIdDocumentsRouteImport
       parentRoute: typeof LayoutRoute
     }
   }
 }
 
+interface LayoutDocumentRouteChildren {
+  LayoutDocumentDocumentIdRoute: typeof LayoutDocumentDocumentIdRoute
+  LayoutDocumentIndexRoute: typeof LayoutDocumentIndexRoute
+}
+
+const LayoutDocumentRouteChildren: LayoutDocumentRouteChildren = {
+  LayoutDocumentDocumentIdRoute: LayoutDocumentDocumentIdRoute,
+  LayoutDocumentIndexRoute: LayoutDocumentIndexRoute,
+}
+
+const LayoutDocumentRouteWithChildren = LayoutDocumentRoute._addFileChildren(
+  LayoutDocumentRouteChildren,
+)
+
 interface LayoutRouteChildren {
   LayoutAboutRoute: typeof LayoutAboutRoute
   LayoutBatchRoute: typeof LayoutBatchRoute
+  LayoutDocumentRoute: typeof LayoutDocumentRouteWithChildren
   LayoutUserRoute: typeof LayoutUserRoute
   LayoutIndexRoute: typeof LayoutIndexRoute
-  LayoutDocumentDocumentIdRoute: typeof LayoutDocumentDocumentIdRoute
-  LayoutDocumentIndexRoute: typeof LayoutDocumentIndexRoute
+  LayoutBatchesBatchIdDocumentsRoute: typeof LayoutBatchesBatchIdDocumentsRoute
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutAboutRoute: LayoutAboutRoute,
   LayoutBatchRoute: LayoutBatchRoute,
+  LayoutDocumentRoute: LayoutDocumentRouteWithChildren,
   LayoutUserRoute: LayoutUserRoute,
   LayoutIndexRoute: LayoutIndexRoute,
-  LayoutDocumentDocumentIdRoute: LayoutDocumentDocumentIdRoute,
-  LayoutDocumentIndexRoute: LayoutDocumentIndexRoute,
+  LayoutBatchesBatchIdDocumentsRoute: LayoutBatchesBatchIdDocumentsRoute,
 }
 
 const LayoutRouteWithChildren =
   LayoutRoute._addFileChildren(LayoutRouteChildren)
 
+interface DocumentRouteChildren {
+  DocumentDeptRoute: typeof DocumentDeptRoute
+}
+
+const DocumentRouteChildren: DocumentRouteChildren = {
+  DocumentDeptRoute: DocumentDeptRoute,
+}
+
+const DocumentRouteWithChildren = DocumentRoute._addFileChildren(
+  DocumentRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
+  BatchIdRoute: BatchIdRoute,
   LayoutRoute: LayoutRouteWithChildren,
+  DocumentRoute: DocumentRouteWithChildren,
   LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
