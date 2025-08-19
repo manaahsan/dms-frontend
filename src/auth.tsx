@@ -104,10 +104,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
     if (!res.ok) throw new Error("Login failed");
 
-    const data = await res.json(); // { token, refreshToken, username, roles }
+    const data = await res.json(); 
+    console.log(data, 108)// { token, refreshToken, username, roles }
     setStoredAuth(data.username, data.token, data.refreshToken, data.roles || []);
     setUser(data.username);
     setRoles(data.roles || []);
+    return data
     await sleep(100);
   }, []);
 

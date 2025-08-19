@@ -18,3 +18,9 @@ export const columns: ColumnDef<Payment>[] = [
     header: "Path",
   },
 ]
+export interface TLoginResponse {
+  token: string;
+  refreshToken: string;
+  username: string;
+  roles: string[];
+};

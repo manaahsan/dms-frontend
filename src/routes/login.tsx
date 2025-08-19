@@ -34,7 +34,7 @@ export const Route = createFileRoute("/login")({
 });
 
 function RouteComponent() {
-  const { login } = useAuth();
+  const { login, setUsers } = useAuth();
   const navigate = useNavigate();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -44,7 +44,8 @@ function RouteComponent() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
-      await login(values.username, values.password);
+      const res = await login(values.username, values.password);
+      setUsers(res as any)
       navigate({ to: "/", replace: true });
     } catch (err: any) {
       console.error("Login failed:", err);

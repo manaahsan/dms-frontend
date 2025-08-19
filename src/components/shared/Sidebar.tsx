@@ -13,17 +13,30 @@ import { useAuth } from "@/auth";
 
 export const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(true);
-  const { logout } = useAuth();
+  const { logout, users, roles } = useAuth();
   const navigate = useNavigate();
 
   const toggleSidebar = () => setIsOpen((v) => !v);
 
-  const menuItems = [
-    { icon: <Home size={20} />, label: "Dashboard", to: "/" },
-    { icon: <File size={20} />, label: "Documents", to: "/document" },
-    { icon: <FolderPlus size={20} />, label: "Batch", to: "/batch" },
-    { icon: <User size={20} />, label: "User", to: "/user" },
-  ];
+  const allMenuItems = {
+    ROLE_ADMIN: [
+      { icon: <Home size={20} />, label: "Dashboard", to: "/" },
+      { icon: <FolderPlus size={20} />, label: "Batch", to: "/batch" },
+      { icon: <User size={20} />, label: "User", to: "/user" },
+    ],
+    user: [
+      { icon: <File size={20} />, label: "Documents", to: "/document" },
+    ],
+
+  };
+
+  const menuItems =
+    roles
+      ?.map((role) => allMenuItems[role as keyof typeof allMenuItems] || [])
+      .flat()
+      .filter(
+        (item, index, self) => self.findIndex((i) => i.to === item.to) === index
+      ) || [];
 
   const handleSignOut = async () => {
     try {
@@ -33,7 +46,8 @@ export const Sidebar = () => {
       // optionally toast error
     }
   };
-
+  console.log(users, "users");
+  console.log("roles", roles);
   return (
     <aside
       className={`bg-[#172067] text-white h-screen p-2 transition-all duration-300 relative rounded-r-xl ${
