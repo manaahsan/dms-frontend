@@ -1,15 +1,8 @@
-import Stats from '@/components/shared/Stats'
-import { createFileRoute } from '@tanstack/react-router'
-// import '../App.css'
+import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute('/_Layout/')({
-  component: App,
-})
+// route components
+import { Dashboard } from "@/routeComponents/Dashboard";
 
-function App() {
-  return (
-    <div className="App">
-      <Stats/>
-    </div>
-  ) 
-}
+export const Route = createFileRoute("/_Layout/")({
+  component: Dashboard,
+});

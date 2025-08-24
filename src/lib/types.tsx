@@ -24,3 +24,9 @@ export interface TLoginResponse {
   username: string;
   roles: string[];
 };
+
+export type StatsT = {
+  label: string;
+  value: number;
+  icon: string;
+};
